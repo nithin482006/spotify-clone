@@ -7,8 +7,8 @@ This application is a visual reproduction of a modern music streaming desktop an
 ---
 
 ## 🚀 Live Demo & Links
-- **GitHub Repository**: [https://github.com/username/spotify-ui-clone](https://github.com/username/spotify-ui-clone) *(Placeholder)*
-- **Live Demo Link**: [https://username.github.io/spotify-ui-clone](https://username.github.io/spotify-ui-clone) *(Placeholder)*
+- **GitHub Repository**: [https://github.com/nithin482006/spotify-clone](https://github.com/nithin482006/spotify-clone)
+- **Live Demo Link**: [https://nithin482006.github.io/spotify-clone](https://nithin482006.github.io/spotify-clone)
 
 ---
 
