@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Web Player UI Clone — Internship Project</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A professional, fully responsive Spotify Web Player UI clone created for InternSpark Frontend Developer Internship - Task 4. Built with HTML5, CSS3, Bootstrap 5, and JavaScript.">
+  <meta name="author" content="Frontend Intern">
+  
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Montserrat and Inter fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fullscreen Web Player Container -->
+  <div class="app-container">
+    
+    <!-- LEFT SIDEBAR PANEL (Desktop/Tablet) -->
+    <aside class="sidebar-panel d-none d-md-flex" aria-label="Sidebar Navigation">
+      <!-- App Branding Logo -->
+      <div class="logo-container">
+        <a href="#" class="logo-link" aria-label="Spotify Clone Home">
+          <i class="bi bi-spotify logo-icon"></i>
+          <span class="logo-text">Spotify<span class="logo-badge">Clone</span></span>
+        </a>
+      </div>
+      
+      <!-- Primary Nav Links -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#" class="nav-item active" id="nav-home-btn" aria-current="page">
+          <i class="bi bi-house-door-fill nav-icon"></i>
+          <span class="nav-text">Home</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-search-btn">
+          <i class="bi bi-search nav-icon"></i>
+          <span class="nav-text">Search</span>
+        </a>
+      </nav>
+      
+      <!-- Library and Playlist Utilities -->
+      <div class="library-container">
+        <div class="library-header">
+          <button class="library-btn" aria-label="Your Library">
+            <i class="bi bi-collection-play-fill nav-icon"></i>
+            <span class="nav-text">Your Library</span>
+          </button>
+          <button class="plus-btn" id="create-playlist-btn" aria-label="Create Playlist" title="Create Playlist">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+        </div>
+        
+        <!-- Library Actions -->
+        <div class="library-actions">
+          <button class="action-item-btn" id="library-create-btn">
+            <div class="action-icon-box create-box">
+              <i class="bi bi-plus-lg"></i>
+            </div>
+            <span class="action-text">Create Playlist</span>
+          </button>
+          <button class="action-item-btn" id="library-liked-btn">
+            <div class="action-icon-box liked-box">
+              <i class="bi bi-heart-fill"></i>
+            </div>
+            <span class="action-text">Liked Songs</span>
+          </button>
+        </div>
+        
+        <hr class="library-divider">
+        
+        <!-- User Playlists Playlist Section (Scrollable) -->
+        <div class="playlists-scroll-area" id="sidebar-playlists" role="list">
+          <a href="#" class="playlist-link-item" role="listitem">Chill Lo-fi Vibes</a>
+          <a href="#" class="playlist-link-item" role="listitem">Coding Focus Beats</a>
+          <a href="#" class="playlist-link-item" role="listitem">90s Rock Classics</a>
+          <a href="#" class="playlist-link-item" role="listitem">Acoustic Morning</a>
+          <a href="#" class="playlist-link-item" role="listitem">Deep Tech House</a>
+          <a href="#" class="playlist-link-item" role="listitem">Workout Fuel</a>
+          <a href="#" class="playlist-link-item" role="listitem">Ambient Space Scapes</a>
+          <a href="#" class="playlist-link-item" role="listitem">Jazz Bar Classics</a>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- MAIN WINDOW PANEL (Scrollable Content) -->
+    <main class="main-panel" id="main-content-panel">
+      
+      <!-- Top Sticky Header -->
+      <header class="main-header" id="sticky-header">
+        <!-- Navigation Buttons -->
+        <div class="header-left">
+          <div class="history-navigation d-none d-sm-flex">
+            <button class="history-btn" aria-label="Go Back" title="Go Back">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="history-btn" aria-label="Go Forward" title="Go Forward" disabled>
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+          
+          <!-- Search Bar Container (Interactive) -->
+          <div class="search-bar-container" id="header-search-bar">
+            <i class="bi bi-search search-bar-icon"></i>
+            <input type="search" class="search-bar-input" placeholder="What do you want to play?" aria-label="Search songs, artists, or albums" id="search-input">
+            <button class="clear-search-btn d-none" id="clear-search" aria-label="Clear search input">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- User Profile Dropdown -->
+        <div class="header-right">
+          <!-- External Links/Upgrade -->
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="upgrade-badge-btn d-none d-lg-inline-block">
+            GitHub Repo
+          </a>
+          
+          <div class="profile-dropdown">
+            <button class="profile-btn" id="profile-dropdown-toggle" aria-expanded="false" aria-label="User Profile menu">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt="User avatar" class="profile-avatar">
+              <span class="profile-name d-none d-md-inline">Alex Carter</span>
+              <i class="bi bi-caret-down-fill dropdown-arrow"></i>
+            </button>
+            <div class="profile-menu" id="profile-dropdown-menu">
+              <a href="#" class="profile-menu-item"><i class="bi bi-person-fill"></i> Account</a>
+              <a href="#" class="profile-menu-item"><i class="bi bi-gear-fill"></i> Settings</a>
+              <a href="#" class="profile-menu-item"><i class="bi bi-arrow-up-right-square-fill"></i> Upgrade to Premium</a>
+              <hr class="dropdown-divider">
+              <a href="#" class="profile-menu-item text-danger"><i class="bi bi-box-arrow-right"></i> Log out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Primary Main Panel Content -->
+      <div class="main-content-inner" id="main-scrollable-content">
+        
+        <!-- Dynamic Gradient Ambient Background Overlay -->
+        <div class="ambient-gradient-bg" id="ambient-overlay"></div>
+        
+        <!-- HERO BANNER SECTION (Featured Album/Playlist) -->
+        <section class="hero-section" id="hero-banner" aria-label="Featured Album">
+          <div class="hero-content">
+            <div class="hero-artwork-box">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80" alt="Neon Horizon album cover" class="hero-artwork" id="hero-album-art">
+            </div>
+            <div class="hero-metadata">
+              <span class="hero-badge">FEATURED ALBUM</span>
+              <h1 class="hero-title" id="hero-title-text">Neon Horizon</h1>
+              <p class="hero-description" id="hero-desc-text">Synthesized electronic rhythms to fuel your late-night coding sessions. Produced by RetroWave Collective.</p>
+              <div class="hero-actions">
+                <button class="play-btn-large" id="hero-play-btn" aria-label="Play Neon Horizon">
+                  <i class="bi bi-play-fill play-icon-large"></i> Play
+                </button>
+                <button class="btn-outline-custom" id="hero-like-btn" aria-label="Like album">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- DASHBOARD GREETING -->
+        <div class="greeting-container">
+          <h2 class="section-title greeting-text" id="dashboard-greeting">Good evening</h2>
+        </div>
+        
+        <!-- QUICK ACCESS GRID SECTION -->
+        <section class="quick-access-section" aria-label="Quick Access Playlists">
+          <div class="quick-access-grid">
+            
+            <!-- Quick item 1 -->
+            <div class="quick-card-item" data-track-id="0">
+              <div class="quick-card-img-box">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&q=80" alt="Neon Horizon cover">
+              </div>
+              <span class="quick-card-title">Neon Horizon</span>
+              <button class="quick-play-btn" aria-label="Play Neon Horizon">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+            
+            <!-- Quick item 2 -->
+            <div class="quick-card-item" data-track-id="1">
+              <div class="quick-card-img-box">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&q=80" alt="Midnight Drive cover">
+              </div>
+              <span class="quick-card-title">Midnight Drive</span>
+              <button class="quick-play-btn" aria-label="Play Midnight Drive">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+            
+            <!-- Quick item 3 -->
+            <div class="quick-card-item" data-track-id="2">
+              <div class="quick-card-img-box">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150&q=80" alt="Summer Breeze cover">
+              </div>
+              <span class="quick-card-title">Summer Breeze</span>
+              <button class="quick-play-btn" aria-label="Play Summer Breeze">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+            
+            <!-- Quick item 4 -->
+            <div class="quick-card-item" data-track-id="3">
+              <div class="quick-card-img-box">
+                <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=150&q=80" alt="Quantum Pulse cover">
+              </div>
+              <span class="quick-card-title">Quantum Pulse</span>
+              <button class="quick-play-btn" aria-label="Play Quantum Pulse">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+            
+            <!-- Quick item 5 -->
+            <div class="quick-card-item" data-track-id="4">
+              <div class="quick-card-img-box">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=150&q=80" alt="Retro Dreams cover">
+              </div>
+              <span class="quick-card-title">Retro Dreams</span>
+              <button class="quick-play-btn" aria-label="Play Retro Dreams">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+            
+            <!-- Quick item 6 -->
+            <div class="quick-card-item" data-track-id="5">
+              <div class="quick-card-img-box">
+                <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=150&q=80" alt="Ethereal Echoes cover">
+              </div>
+              <span class="quick-card-title">Ethereal Echoes</span>
+              <button class="quick-play-btn" aria-label="Play Ethereal Echoes">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- MAIN CATEGORY: RECENTLY PLAYED -->
+        <section class="content-section" aria-label="Recently Played Tracks">
+          <div class="section-header-flex">
+            <h3 class="section-title">Recently Played</h3>
+            <a href="#" class="see-all-link">See all</a>
+          </div>
+          <div class="cards-grid">
+            
+            <!-- Card 1 -->
+            <div class="music-card-item" data-track-id="0" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300&q=80" alt="Neon Horizon cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Neon Horizon">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Neon Horizon</h4>
+              <p class="card-description">RetroWave Collective</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="music-card-item" data-track-id="1" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&q=80" alt="Midnight Drive cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Midnight Drive">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Midnight Drive</h4>
+              <p class="card-description">Lofi Dreamer</p>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="music-card-item" data-track-id="2" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&q=80" alt="Summer Breeze cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Summer Breeze">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Summer Breeze</h4>
+              <p class="card-description">Ocean Breeze acoustic</p>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="music-card-item" data-track-id="3" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=300&q=80" alt="Quantum Pulse cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Quantum Pulse">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Quantum Pulse</h4>
+              <p class="card-description">Digital Glitch</p>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- MAIN CATEGORY: MADE FOR YOU -->
+        <section class="content-section" aria-label="Made For You Playlists">
+          <div class="section-header-flex">
+            <h3 class="section-title">Made For You</h3>
+            <a href="#" class="see-all-link">See all</a>
+          </div>
+          <div class="cards-grid">
+            
+            <!-- Card 5 -->
+            <div class="music-card-item" data-track-id="4" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&q=80" alt="Retro Dreams cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Retro Dreams">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Retro Dreams</h4>
+              <p class="card-description">Step into the grid of 80s arcade classics.</p>
+            </div>
+            
+            <!-- Card 6 -->
+            <div class="music-card-item" data-track-id="5" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=300&q=80" alt="Ethereal Echoes cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Ethereal Echoes">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Ethereal Echoes</h4>
+              <p class="card-description">Surround yourself with soft cinematic soundscapes.</p>
+            </div>
+            
+            <!-- Card 7 -->
+            <div class="music-card-item" data-track-id="6" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80" alt="Acoustic Chill cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Acoustic Chill">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Acoustic Chill</h4>
+              <p class="card-description">Unplugged sessions for a relaxing weekend.</p>
+            </div>
+            
+            <!-- Card 8 -->
+            <div class="music-card-item" data-track-id="7" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&q=80" alt="Lo-Fi Study cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Lo-Fi Study">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Lo-Fi Study</h4>
+              <p class="card-description">Relaxing, crackling vinyl loops for concentration.</p>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- MAIN CATEGORY: POPULAR ALBUMS (ARTIST FOCUS CIRCULAR CARDS) -->
+        <section class="content-section" aria-label="Popular Artists and Albums">
+          <div class="section-header-flex">
+            <h3 class="section-title">Popular Albums & Artists</h3>
+            <a href="#" class="see-all-link">See all</a>
+          </div>
+          <div class="cards-grid">
+            
+            <!-- Circular Card 1 -->
+            <div class="music-card-item artist-card" data-track-id="8" role="button" tabindex="0">
+              <div class="card-art-box rounded-circle">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=300&q=80" alt="Iron Pump cover" class="card-image rounded-circle">
+                <button class="card-play-btn" aria-label="Play Iron Pump">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Gym Hype</h4>
+              <p class="card-description">Beast Mode Fitness</p>
+            </div>
+            
+            <!-- Circular Card 2 -->
+            <div class="music-card-item artist-card" data-track-id="9" role="button" tabindex="0">
+              <div class="card-art-box rounded-circle">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&q=80" alt="Jazz Cafe cover" class="card-image rounded-circle">
+                <button class="card-play-btn" aria-label="Play Jazz Cafe">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Jazz Cafe</h4>
+              <p class="card-description">The Miles Trio</p>
+            </div>
+            
+            <!-- Regular Album Card 1 -->
+            <div class="music-card-item" data-track-id="10" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&q=80" alt="Festival Grooves cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Festival Grooves">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Festival Grooves</h4>
+              <p class="card-description">Electric Pulse Crew</p>
+            </div>
+            
+            <!-- Regular Album Card 2 -->
+            <div class="music-card-item" data-track-id="11" role="button" tabindex="0">
+              <div class="card-art-box">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&q=80" alt="Sunset Session cover" class="card-image">
+                <button class="card-play-btn" aria-label="Play Sunset Session">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+              </div>
+              <h4 class="card-title">Sunset Session</h4>
+              <p class="card-description">Deep House Sunset</p>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- DETAILED TRACK LIST SECTION (Trending Tracks) -->
+        <section class="content-section" aria-label="Trending Tracks List">
+          <div class="section-header-flex mb-3">
+            <h3 class="section-title">Trending Tracks</h3>
+          </div>
+          
+          <div class="tracklist-container">
+            <div class="tracklist-header-row d-none d-md-grid">
+              <div class="tracklist-col-num">#</div>
+              <div class="tracklist-col-info">Title</div>
+              <div class="tracklist-col-album">Album</div>
+              <div class="tracklist-col-date">Release Date</div>
+              <div class="tracklist-col-duration"><i class="bi bi-clock"></i></div>
+            </div>
+            
+            <div class="tracklist-body" id="tracklist-body-container">
+              <!-- Tracks will be dynamically populated by JS, with a static fallback for layout -->
+              <div class="track-row" data-track-id="0" tabindex="0" role="button">
+                <div class="track-col-num text-muted">1</div>
+                <div class="track-col-info">
+                  <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=80&q=80" alt="Neon Horizon cover" class="track-row-art">
+                  <div class="track-meta">
+                    <span class="track-row-title text-white">Neon Horizon</span>
+                    <span class="track-row-artist text-muted">RetroWave Collective</span>
+                  </div>
+                </div>
+                <div class="track-col-album text-muted">Neon Horizon EP</div>
+                <div class="track-col-date text-muted">2024-03-12</div>
+                <div class="track-col-duration text-muted">
+                  <button class="row-like-btn" aria-label="Like Neon Horizon"><i class="bi bi-heart"></i></button>
+                  <span class="row-duration-text">2:45</span>
+                </div>
+              </div>
+              
+              <div class="track-row" data-track-id="1" tabindex="0" role="button">
+                <div class="track-col-num text-muted">2</div>
+                <div class="track-col-info">
+                  <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=80&q=80" alt="Midnight Drive cover" class="track-row-art">
+                  <div class="track-meta">
+                    <span class="track-row-title text-white">Midnight Drive</span>
+                    <span class="track-row-artist text-muted">Lofi Dreamer</span>
+                  </div>
+                </div>
+                <div class="track-col-album text-muted">Lo-fi Highways</div>
+                <div class="track-col-date text-muted">2023-11-20</div>
+                <div class="track-col-duration text-muted">
+                  <button class="row-like-btn" aria-label="Like Midnight Drive"><i class="bi bi-heart"></i></button>
+                  <span class="row-duration-text">3:12</span>
+                </div>
+              </div>
+
+              <div class="track-row" data-track-id="2" tabindex="0" role="button">
+                <div class="track-col-num text-muted">3</div>
+                <div class="track-col-info">
+                  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=80&q=80" alt="Summer Breeze cover" class="track-row-art">
+                  <div class="track-meta">
+                    <span class="track-row-title text-white">Summer Breeze</span>
+                    <span class="track-row-artist text-muted">Ocean Breeze acoustic</span>
+                  </div>
+                </div>
+                <div class="track-col-album text-muted">Coastal Chords</div>
+                <div class="track-col-date text-muted">2024-05-01</div>
+                <div class="track-col-duration text-muted">
+                  <button class="row-like-btn" aria-label="Like Summer Breeze"><i class="bi bi-heart"></i></button>
+                  <span class="row-duration-text">2:15</span>
+                </div>
+              </div>
+              
+              <div class="track-row" data-track-id="3" tabindex="0" role="button">
+                <div class="track-col-num text-muted">4</div>
+                <div class="track-col-info">
+                  <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=80&q=80" alt="Quantum Pulse cover" class="track-row-art">
+                  <div class="track-meta">
+                    <span class="track-row-title text-white">Quantum Pulse</span>
+                    <span class="track-row-artist text-muted">Digital Glitch</span>
+                  </div>
+                </div>
+                <div class="track-col-album text-muted">Techno Grid</div>
+                <div class="track-col-date text-muted">2024-02-14</div>
+                <div class="track-col-duration text-muted">
+                  <button class="row-like-btn" aria-label="Like Quantum Pulse"><i class="bi bi-heart"></i></button>
+                  <span class="row-duration-text">3:40</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- FOOTER / CREDIT SPACE -->
+        <footer class="content-credits-footer">
+          <div class="row align-items-center">
+            <div class="col-md-6 mb-3 mb-md-0">
+              <span class="credits-bold">Spotify Web Player UI Clone</span>
+              <p class="credits-text text-muted mb-0">InternSpark Frontend Developer Internship — Task 4 Challenge. This application is a responsive, visual clone created for educational and portfolio demonstration only.</p>
+            </div>
+            <div class="col-md-6 text-md-end text-muted">
+              <div class="credits-socials">
+                <a href="#" aria-label="Spotify Clone Facebook"><i class="bi bi-facebook social-icon"></i></a>
+                <a href="#" aria-label="Spotify Clone Twitter"><i class="bi bi-twitter-x social-icon"></i></a>
+                <a href="#" aria-label="Spotify Clone Instagram"><i class="bi bi-instagram social-icon"></i></a>
+              </div>
+              <p class="credits-copy mb-0">&copy; 2026 Spotify UI Clone. Built with Vanilla Web Tech.</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+      
+      <!-- INTERACTIVE SEARCH FALLBACK CONTAINER -->
+      <div class="search-fallback-panel d-none" id="search-fallback">
+        <i class="bi bi-exclamation-triangle fallback-icon"></i>
+        <h3 class="fallback-title">No results found for "<span id="search-query-highlight"></span>"</h3>
+        <p class="fallback-text">Please check your spelling or try searching for another song, artist, or album category.</p>
+        <button class="btn-clear-fallback" id="search-fallback-clear-btn">Clear Search</button>
+      </div>
+      
+    </main>
+  </div>
+  
+  <!-- BOTTOM FIXED PLAYER CONTROLLER -->
+  <footer class="player-bar" aria-label="Music Player Controls">
+    
+    <!-- Player Left (Song details) -->
+    <div class="player-song-details">
+      <div class="player-cover-box">
+        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&q=80" alt="Neon Horizon cover" class="player-cover-img" id="player-track-art">
+      </div>
+      <div class="player-song-meta">
+        <span class="player-song-title" id="player-track-title">Neon Horizon</span>
+        <span class="player-song-artist" id="player-track-artist">RetroWave Collective</span>
+      </div>
+      <button class="player-like-btn" id="player-like-toggle" aria-label="Like this song" title="Like song">
+        <i class="bi bi-heart" id="player-like-icon"></i>
+      </button>
+    </div>
+    
+    <!-- Player Center (Playback buttons and progress bar) -->
+    <div class="player-controls-container">
+      <div class="player-buttons">
+        <button class="ctrl-btn" id="ctrl-shuffle" aria-label="Shuffle playback" title="Shuffle">
+          <i class="bi bi-shuffle"></i>
+        </button>
+        <button class="ctrl-btn" id="ctrl-prev" aria-label="Previous track" title="Previous">
+          <i class="bi bi-skip-start-fill"></i>
+        </button>
+        <button class="play-btn-circle" id="ctrl-play-pause" aria-label="Play track" title="Play">
+          <i class="bi bi-play-fill" id="ctrl-play-icon"></i>
+        </button>
+        <button class="ctrl-btn" id="ctrl-next" aria-label="Next track" title="Next">
+          <i class="bi bi-skip-end-fill"></i>
+        </button>
+        <button class="ctrl-btn" id="ctrl-repeat" aria-label="Repeat track" title="Repeat">
+          <i class="bi bi-repeat"></i>
+        </button>
+      </div>
+      
+      <div class="player-progress-bar-group">
+        <span class="progress-time-text" id="track-time-current">0:00</span>
+        <div class="slider-wrapper" id="progress-slider-wrapper">
+          <div class="slider-track-fill" id="progress-slider-fill"></div>
+          <input type="range" class="player-progress-slider" id="progress-slider" min="0" max="100" value="0" aria-label="Track progress slider">
+        </div>
+        <span class="progress-time-text" id="track-time-total">2:45</span>
+      </div>
+    </div>
+    
+    <!-- Player Right (Volume/Utilities) -->
+    <div class="player-utilities">
+      <button class="util-btn d-none d-sm-inline-block" aria-label="Queue list" title="Queue">
+        <i class="bi bi-list-stars"></i>
+      </button>
+      <button class="util-btn d-none d-sm-inline-block" aria-label="Connect to a device" title="Connect to device">
+        <i class="bi bi-pc-display-horizontal"></i>
+      </button>
+      
+      <div class="volume-control-group">
+        <button class="util-btn" id="ctrl-volume-mute" aria-label="Mute sound" title="Mute/Unmute">
+          <i class="bi bi-volume-up-fill" id="volume-mute-icon"></i>
+        </button>
+        <div class="slider-wrapper" id="volume-slider-wrapper">
+          <div class="slider-track-fill" id="volume-slider-fill" style="width: 70%;"></div>
+          <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70" aria-label="Volume controller">
+        </div>
+      </div>
+      
+      <button class="util-btn" id="ctrl-fullscreen" aria-label="Toggle Fullscreen" title="Fullscreen">
+        <i class="bi bi-fullscreen"></i>
+      </button>
+    </div>
+  </footer>
+  
+  <!-- MOBILE BOTTOM NAVIGATION (Visible only on screens < 768px) -->
+  <nav class="mobile-nav-bar d-md-none" aria-label="Mobile Navigation Menu">
+    <a href="#" class="mobile-nav-item active" id="mobile-home-btn">
+      <i class="bi bi-house-door-fill"></i>
+      <span>Home</span>
+    </a>
+    <a href="#" class="mobile-nav-item" id="mobile-search-btn">
+      <i class="bi bi-search"></i>
+      <span>Search</span>
+    </a>
+    <a href="#" class="mobile-nav-item" id="mobile-library-btn">
+      <i class="bi bi-collection-play-fill"></i>
+      <span>Your Library</span>
+    </a>
+  </nav>
+
+  <!-- Bootstrap Bundle with Popper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Custom Javascript Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
